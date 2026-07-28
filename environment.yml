@@ -23,5 +23,5 @@ dependencies:
   - pip:
       - umap-learn
       - skan
-      - segment3D
-      - unwrap3D
+      - u-Segment3D
+      - u-Unwrap3D
