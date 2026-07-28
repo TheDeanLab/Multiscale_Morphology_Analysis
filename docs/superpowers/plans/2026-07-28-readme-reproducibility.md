@@ -218,7 +218,7 @@ Expected: one commit adding only `LICENSE.md`.
 
 Replace `README.md` with the following Markdown:
 
-```markdown
+````markdown
 # Multiscale Morphology Analysis of Oncogenic Alterations
 
 This repository contains research scripts used for quantitative multiscale
@@ -375,7 +375,7 @@ purposes are prohibited.
 Questions about the scripts or requests for clarification can be submitted
 through the repository's
 [GitHub Issues](https://github.com/TheDeanLab/Multiscale_Morphology_Analysis/issues).
-```
+````
 
 - [ ] **Step 2: Confirm that the README no longer makes unsupported promises**
 

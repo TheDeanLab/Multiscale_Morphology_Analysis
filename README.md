@@ -80,12 +80,12 @@ was run.
 
 Python package requirements are listed in
 [`requirements.txt`](requirements.txt) and [`environment.yml`](environment.yml).
-The Conda environment can be created with:
-
-```bash
-conda env create -f environment.yml
-conda activate multiscale-morphology
-```
+Use these files as dependency references when preparing a dedicated Python
+3.10 environment. Automated environment creation from `environment.yml` was
+not validated successfully in a fresh test; install dependencies manually for
+your platform and confirm the required imports before running the analyses.
+For external research packages, use the authoritative project documentation
+linked below.
 
 Several workflows also depend on external research software:
 

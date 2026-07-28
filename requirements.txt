@@ -35,7 +35,7 @@ tqdm>=4.66
 plotly>=5.22
 
 # 3D segmentation
-segment3D
+u-Segment3D
 
 # membrane curvature
-unwrap3D
+u-Unwrap3D
