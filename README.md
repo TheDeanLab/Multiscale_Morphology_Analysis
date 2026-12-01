@@ -56,12 +56,12 @@ model-inference step from raw microscopy data.
 | Directory | Purpose | Typical starting input | Principal manuscript outputs |
 | --- | --- | --- | --- |
 | [`Cell_Segmentation`](Cell_Segmentation) | Rescale and refine cell labels with raw-image-guided filtering | Precomputed 3D cell labels and corresponding raw volumes | Figure 2 and Figure S2 workflows |
-| [`Global_Cell_Morphology`](Global_Cell_Morphology) | Extract global geometric features and perform PCA, correlation, and permutation analyses | 3D cell masks or extracted feature tables | Figure 2E-G and Figure S3 |
-| [`Curvature_Analysis`](Curvature_Analysis) | Generate surface meshes and quantify membrane-curvature distributions | 3D cell masks | Figure 2H-K and Figure S4 |
-| [`Mitochondria_Segmentation`](Mitochondria_Segmentation) | Preprocess mitochondrial images and fuse orthogonal 2D masks into 3D labels | Raw volumes and precomputed XY, XZ, and YZ masks | Figure 3 and Figure S5 workflows |
-| [`Mitochondria_Analysis`](Mitochondria_Analysis) | Quantify mitochondrial size, shape, skeletons, and segmentation quality | 3D mitochondrial label volumes | Figure 3D-K and Figure S5-S6 |
+| [`Global_Cell_Morphology`](Global_Cell_Morphology) | Extract global geometric features and perform PCA, correlation, and permutation analyses | 3D cell masks or extracted feature tables | Figure 2E-G and Figure S3-S4 |
+| [`Curvature_Analysis`](Curvature_Analysis) | Generate surface meshes and quantify membrane-curvature distributions | 3D cell masks | Figure 2H-K and Figure S5 |
+| [`Mitochondria_Segmentation`](Mitochondria_Segmentation) | Preprocess mitochondrial images and fuse orthogonal 2D masks into 3D labels | Raw volumes and precomputed XY, XZ, and YZ masks | Figure 3 and Figure S7 workflows |
+| [`Mitochondria_Analysis`](Mitochondria_Analysis) | Quantify mitochondrial size, shape, skeletons, and segmentation quality | 3D mitochondrial label volumes | Figure 3D-K and Figure S7-S8 |
 | [`Visualization`](Visualization) | Generate UMAP embeddings and group-distance summaries | Extracted mitochondrial feature tables | Figure 3L-M |
-| [`Classification`](Classification) | Construct pseudo-bulk samples and evaluate multiscale classifiers | Cell, curvature, and mitochondrial feature tables with sample identifiers | Figure 4B-E |
+| [`Classification`](Classification) | Construct pseudo-bulk samples and evaluate multiscale classifiers | Cell, curvature, and mitochondrial feature tables with sample identifiers | Figure 4B-E and Figure S9A-G |
 
 ## Computing environments
 
