@@ -31,24 +31,11 @@ def main():
         test = {g: [data[g]['mice'][fold]] for g in core.GROUPS}
         train = {g: [x for x in data[g]['mice'] if x not in test[g]] for g in core.GROUPS}
         for rep in range(args.repeats):
-            seed = core.SEED + fold * 10000 + rep * 100 + len('Combined')
-            tr = core.generate(data, train, core.N_PSEUDOBULKS, seed, ['Global', 'Curvature', 'Mitochondria'])
-            te = core.generate(data, test, core.N_PSEUDOBULKS, seed + 1, ['Global', 'Curvature', 'Mitochondria'])
-            x = tr[cols].to_numpy(float)
-            xt = te[cols].to_numpy(float)
-            y = tr.Genotype.to_numpy()
+            tr, te, model_seed = core.matched_draws(data, train, test, fold, rep)
             yt = te.Genotype.to_numpy()
             for label, weight in WEIGHTS.items():
                 wmap = dict(zip(['Global', 'Curvature', 'Mitochondria'], weight))
-                w = np.array([wmap[c.split('__')[0]] for c in cols])
-                scaler = StandardScaler().fit(x)
-                a = scaler.transform(x) * w
-                b = scaler.transform(xt) * w
-                selector = SelectKBest(f_classif, k=min(14, len(cols))).fit(a, y)
-                chosen = tuple(np.array(cols)[selector.get_support()])
-                rf = RandomForestClassifier(n_estimators=400, random_state=core.SEED + fold * 1000 + rep, min_samples_leaf=1, n_jobs=-1)
-                rf.fit(selector.transform(a), y)
-                pred = rf.predict(selector.transform(b))
+                pred, chosen, _ = core.train_evaluate(tr, te, 'Combined', model_seed, modality_weights=wmap)
                 rows.append(dict(WeightConfig=label, GlobalWeight=weight[0], CurvatureWeight=weight[1], MitoWeight=weight[2], Fold=fold + 1, Repeat=rep + 1, MacroF1=f1_score(yt, pred, labels=core.GROUPS, average='macro', zero_division=0), SelectedFeatures=';'.join(chosen)))
     result = pd.DataFrame(rows)
     result.to_csv(out / 'Supplement_weight_sensitivity_all_evaluations.csv', index=False)

@@ -21,7 +21,7 @@ def call_main(module, argv):
 USER_INPUT_FOLDER = Path.cwd()
 
 def main():
-    parser = argparse.ArgumentParser(description='One-file Figure 4 analysis, sensitivities, and SVG plots')
+    parser = argparse.ArgumentParser(description='Figure 4 analysis, sensitivities, and SVG plots')
     parser.add_argument('--data-dir', type=Path, default=USER_INPUT_FOLDER, help='Folder with nine Excel inputs')
     parser.add_argument('--mapping', type=Path, default=None, help='Mouse mapping CSV')
     parser.add_argument('--out-dir', type=Path, default=None, help='Results folder')
@@ -74,6 +74,19 @@ def main():
         print('STEP 4: Additional metrics, confusion matrices and mitochondrial ablation')
         additional = Figure4_extra_metrics
         call_main(additional, ['--data-dir', str(base), '--mapping', str(mapping), '--out-dir', str(out), '--repeats', str(args.repeats)])
+    if not args.plots_only and not args.skip_extra:
+        primary = pd.read_csv(out / 'heldout_predictions.csv').rename(columns={'Modality': 'Condition'})
+        extra = pd.read_csv(out / 'all_heldout_predictions.csv')
+        keys = ['Fold', 'Repeat', 'Condition', 'True', 'Predicted']
+        for condition in core.MODALITIES:
+            a = primary.loc[primary.Condition == condition, keys].reset_index(drop=True)
+            b = extra.loc[extra.Condition == condition, keys].reset_index(drop=True)
+            pd.testing.assert_frame_equal(a, b)
+        a = extra.loc[extra.Condition == 'Combined', keys].reset_index(drop=True)
+        b = extra.loc[extra.Condition == 'Ablation Combined: Full mitochondrial set', keys].reset_index(drop=True)
+        b['Condition'] = 'Combined'
+        pd.testing.assert_frame_equal(a, b)
+        print('PASS: primary and ablation predictions agree.')
     print('STEP 5: Regenerate feature-importance summary and SVG figures')
     imp_file = out / 'fold_feature_importance.csv'
     if not imp_file.exists():

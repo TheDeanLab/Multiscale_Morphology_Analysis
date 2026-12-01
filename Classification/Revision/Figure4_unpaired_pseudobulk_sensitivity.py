@@ -23,11 +23,9 @@ def main():
             test = {g: [data[g]['mice'][fold]] for g in core.GROUPS}
             train = {g: [m for m in data[g]['mice'] if m not in test[g]] for g in core.GROUPS}
             for rep in range(args.repeats):
-                seed = core.SEED + fold * 10000 + rep * 100 + len('Combined')
-                for model, mods in [('Mitochondria', ['Mitochondria']), ('Combined', ['Global', 'Curvature', 'Mitochondria'])]:
-                    tr = core.generate(data, train, core.N_PSEUDOBULKS, seed, mods, n_mito=n)
-                    te = core.generate(data, test, core.N_PSEUDOBULKS, seed + 1, mods, n_mito=n)
-                    pred, _, _ = core.train_evaluate(tr, te, model, core.SEED + fold * 1000 + rep)
+                tr, te, model_seed = core.matched_draws(data, train, test, fold, rep, n_mito=n)
+                for model in ['Mitochondria', 'Combined']:
+                    pred, _, _ = core.train_evaluate(tr, te, model, model_seed)
                     from sklearn.metrics import f1_score
                     f1 = f1_score(te.Genotype, pred, labels=core.GROUPS, average='macro', zero_division=0)
                     rows.append({'MitochondriaPerPseudobulk': n, 'Fold': fold + 1, 'Repeat': rep + 1, 'Model': model, 'MacroF1': f1})

@@ -137,8 +137,18 @@ def features_for(mod):
     modalities = ['Global', 'Curvature', 'Mitochondria'] if mod == 'Combined' else ['Global', 'Curvature'] if mod == 'Cell+Curvature' else [mod]
     return [f'{m}__{f}__{s}' for m in modalities for s in ('mean', 'sd') for f in {'Global': MORPH, 'Curvature': CURV, 'Mitochondria': MITO}[m]]
 
-def train_evaluate(train, test, mod, seed):
-    cols = features_for(mod)
+def matched_draws(data, train_mice, test_mice, fold, rep, n_mito=N_MITO):
+    """Generate identical multimodal draws for all models within a fold/repeat."""
+    seed = SEED + fold * 10000 + rep * 100 + len('Combined')
+    mods = ['Global', 'Curvature', 'Mitochondria']
+    return (generate(data, train_mice, N_PSEUDOBULKS, seed, mods, n_mito),
+            generate(data, test_mice, N_PSEUDOBULKS, seed + 1, mods, n_mito),
+            SEED + fold * 1000 + rep)
+
+
+def train_evaluate(train, test, mod, seed, columns=None, modality_weights=None):
+    """Fit scaling, feature selection and classifier exclusively on training data."""
+    cols = features_for(mod) if columns is None else list(columns)
     X = train[cols].to_numpy(float)
     Xt = test[cols].to_numpy(float)
     y = train.Genotype.to_numpy()
@@ -146,7 +156,7 @@ def train_evaluate(train, test, mod, seed):
     scaler = StandardScaler().fit(X)
     X = scaler.transform(X)
     Xt = scaler.transform(Xt)
-    weights = {'Global': 1.0, 'Curvature': 1.7, 'Mitochondria': 1.7}
+    weights = modality_weights if modality_weights is not None else {'Global': 1.0, 'Curvature': 1.7, 'Mitochondria': 1.7}
     w = np.array([weights[col.split('__')[0]] for col in cols])
     X = X * w
     Xt = Xt * w
@@ -174,11 +184,9 @@ def run(data, out, repeats=15):
         for g in GROUPS:
             assert not set(train_mice[g]) & set(test_mice[g])
         for rep in range(repeats):
+            tr, te, model_seed = matched_draws(data, train_mice, test_mice, fold, rep)
             for mod in MODALITIES:
-                used = ['Global', 'Curvature', 'Mitochondria'] if mod == 'Combined' else ['Global', 'Curvature'] if mod == 'Cell+Curvature' else [mod]
-                tr = generate(data, train_mice, N_PSEUDOBULKS, SEED + fold * 10000 + rep * 100 + len(mod), used)
-                te = generate(data, test_mice, N_PSEUDOBULKS, SEED + fold * 10000 + rep * 100 + len(mod) + 1, used)
-                pred, feat, imps = train_evaluate(tr, te, mod, SEED + fold * 1000 + rep)
+                pred, feat, imps = train_evaluate(tr, te, mod, model_seed)
                 f1 = f1_score(te.Genotype, pred, labels=GROUPS, average='macro', zero_division=0)
                 performance.append({'Fold': fold + 1, 'Repeat': rep + 1, 'Modality': mod, 'MacroF1': f1, 'Accuracy': accuracy_score(te.Genotype, pred), 'HeldoutMice': str(test_mice)})
                 for g, yp in zip(te.Genotype, pred):

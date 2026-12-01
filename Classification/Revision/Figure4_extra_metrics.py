@@ -19,22 +19,8 @@ ABLATION = {'Full mitochondrial set': MITO, 'Without diameter': [f for f in MITO
 
 def fit_predict_subset(train, test, columns, seed):
     """Fit preprocessing and selection using training data only."""
-    x_train = train[columns].to_numpy(float)
-    x_test = test[columns].to_numpy(float)
-    y_train = train['Genotype'].to_numpy()
-    scaler = StandardScaler().fit(x_train)
-    x_train = scaler.transform(x_train)
-    x_test = scaler.transform(x_test)
-    weights = {'Global': 1.0, 'Curvature': 1.7, 'Mitochondria': 1.7}
-    multipliers = np.array([weights[c.split('__')[0]] for c in columns])
-    x_train *= multipliers
-    x_test *= multipliers
-    selector = SelectKBest(f_classif, k=min(14, len(columns))).fit(x_train, y_train)
-    x_train = selector.transform(x_train)
-    x_test = selector.transform(x_test)
-    clf = RandomForestClassifier(n_estimators=400, random_state=seed, min_samples_leaf=1, n_jobs=-1)
-    clf.fit(x_train, y_train)
-    return clf.predict(x_test)
+    return train_evaluate(train, test, 'Combined', seed, columns=columns)[0]
+
 
 def metrics_row(truth, predicted):
     return {'MacroPrecision': precision_score(truth, predicted, labels=GROUPS, average='macro', zero_division=0), 'MacroRecall': recall_score(truth, predicted, labels=GROUPS, average='macro', zero_division=0), 'MacroF1': f1_score(truth, predicted, labels=GROUPS, average='macro', zero_division=0), 'OverallAccuracy': accuracy_score(truth, predicted)}
@@ -47,9 +33,7 @@ def run_additional(data, out, repeats):
         for g in GROUPS:
             assert set(test_mice[g]).isdisjoint(train_mice[g])
         for rep in range(repeats):
-            seed = SEED + fold * 10000 + rep * 100
-            train = generate(data, train_mice, N_PSEUDOBULKS, seed, ['Global', 'Curvature', 'Mitochondria'])
-            test = generate(data, test_mice, N_PSEUDOBULKS, seed + 1, ['Global', 'Curvature', 'Mitochondria'])
+            train, test, model_seed = matched_draws(data, train_mice, test_mice, fold, rep)
             conditions = {name: features_for(name) for name in MODALITIES}
             for label, retained in ABLATION.items():
                 for context in ['Mitochondria', 'Combined']:
@@ -57,7 +41,7 @@ def run_additional(data, out, repeats):
                     mito_columns = [f'Mitochondria__{feature}__{stat}' for stat in ('mean', 'sd') for feature in retained]
                     conditions[f'Ablation {context}: {label}'] = prefix + mito_columns
             for condition, columns in conditions.items():
-                pred = fit_predict_subset(train, test, columns, seed + 17)
+                pred = fit_predict_subset(train, test, columns, model_seed)
                 truth = test['Genotype'].to_numpy()
                 kind = 'Ablation' if condition.startswith('Ablation ') else 'Primary'
                 metric_rows.append({'Fold': fold + 1, 'Repeat': rep + 1, 'Condition': condition, 'Analysis': kind, **metrics_row(truth, pred)})
@@ -140,7 +124,7 @@ def draw(ax, values, labels, color, metric='MacroF1', range_mode='auto'):
         ax.barh(y, m - lo, left=lo, height=0.48, color=color, alpha=0.2, edgecolor='none', zorder=1)
         ax.errorbar(m, y, xerr=s, fmt='s', markersize=5.3, color=color, ecolor='#111827', elinewidth=2.0, capsize=6, capthick=2.0, zorder=6)
         ax.scatter(v, y + np.array([-0.14, 0, 0.14]), s=18, facecolor='white', edgecolor=color, linewidth=0.9, zorder=7)
-        ax.text(min(hi - 0.5, m + s + 1.2), y + 0.24, f'{m:.1f} ± {s:.1f}', fontsize=7.5, ha='right' if m + s + 12 > hi else 'left', va='bottom', color='#263238')
+        ax.text(min(hi - 0.5, m + s + 1.2), y + 0.24, f'{m:.2f} ± {s:.2f}', fontsize=7.5, ha='right' if m + s + 12 > hi else 'left', va='bottom', color='#263238')
     ax.set_yticks(range(len(labels)), labels[::-1])
     ax.set_xlim(lo, hi)
     ax.set_xlabel('Held-out macro-F1 (%)' if metric == 'MacroF1' else metric.replace('Macro', 'Macro ').replace('Overall', 'Overall ') + ' (%)')
@@ -184,6 +168,8 @@ def make_plots(fold_summary, metrics, predictions, out):
         vals = {name: sub.loc[sub.Condition == f'Ablation {context}: {name}'].sort_values('Fold').MacroF1.to_numpy(float) for name in ABLATIONS}
         fig, ax = plt.subplots(figsize=(8.2, 3.7), layout='constrained')
         draw(ax, vals, ABLATIONS, '#397e69')
+        if context == 'Combined':
+            ax.set_yticks(range(len(ABLATIONS)), ['All combined (full model)' if label == 'Full mitochondrial set' else label for label in ABLATIONS[::-1]])
         ax.set_title(f'{context} feature ablation | mean ± SD across 3 held-out mouse folds', fontsize=11, loc='left')
         fig.savefig(out / f'Supplement_mitochondrial_ablation_{context}.svg', bbox_inches='tight')
         plt.close(fig)

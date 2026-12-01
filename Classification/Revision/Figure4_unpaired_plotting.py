@@ -155,7 +155,7 @@ def main():
     ax.set_xticks(range(3), ['Fold 1', 'Fold 2', 'Fold 3'])
     for i in range(5):
         for j in range(3):
-            ax.text(j, i, f'{heat.iloc[i, j]:.1f}', ha='center', va='center', fontsize=9, color='white' if heat.iloc[i, j] > 72 else 'black')
+            ax.text(j, i, f'{heat.iloc[i, j]:.2f}', ha='center', va='center', fontsize=9, color='white' if heat.iloc[i, j] > 72 else 'black')
     fig.colorbar(im, ax=ax, label='Macro F1 (%)', shrink=0.8)
     fig.tight_layout()
     save(fig, 'Supplement_Figure_fold_performance')
