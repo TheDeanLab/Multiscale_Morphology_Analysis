@@ -1,0 +1,181 @@
+Condition,Fold,True,Predicted,Count,RowPercent
+Global,1,Normal,Normal,50,100.0
+Global,1,Normal,CTNNB1,0,0.0
+Global,1,Normal,NRAS,0,0.0
+Global,1,CTNNB1,Normal,8,16.0
+Global,1,CTNNB1,CTNNB1,42,84.0
+Global,1,CTNNB1,NRAS,0,0.0
+Global,1,NRAS,Normal,0,0.0
+Global,1,NRAS,CTNNB1,3,6.0
+Global,1,NRAS,NRAS,47,94.0
+Global,2,Normal,Normal,50,100.0
+Global,2,Normal,CTNNB1,0,0.0
+Global,2,Normal,NRAS,0,0.0
+Global,2,CTNNB1,Normal,1,2.0
+Global,2,CTNNB1,CTNNB1,44,88.0
+Global,2,CTNNB1,NRAS,5,10.0
+Global,2,NRAS,Normal,0,0.0
+Global,2,NRAS,CTNNB1,0,0.0
+Global,2,NRAS,NRAS,50,100.0
+Global,3,Normal,Normal,50,100.0
+Global,3,Normal,CTNNB1,0,0.0
+Global,3,Normal,NRAS,0,0.0
+Global,3,CTNNB1,Normal,0,0.0
+Global,3,CTNNB1,CTNNB1,49,98.0
+Global,3,CTNNB1,NRAS,1,2.0
+Global,3,NRAS,Normal,0,0.0
+Global,3,NRAS,CTNNB1,3,6.0
+Global,3,NRAS,NRAS,47,94.0
+Global,All folds,Normal,Normal,150,100.0
+Global,All folds,Normal,CTNNB1,0,0.0
+Global,All folds,Normal,NRAS,0,0.0
+Global,All folds,CTNNB1,Normal,9,6.0
+Global,All folds,CTNNB1,CTNNB1,135,90.0
+Global,All folds,CTNNB1,NRAS,6,4.0
+Global,All folds,NRAS,Normal,0,0.0
+Global,All folds,NRAS,CTNNB1,6,4.0
+Global,All folds,NRAS,NRAS,144,96.0
+Curvature,1,Normal,Normal,27,54.0
+Curvature,1,Normal,CTNNB1,0,0.0
+Curvature,1,Normal,NRAS,23,46.0
+Curvature,1,CTNNB1,Normal,0,0.0
+Curvature,1,CTNNB1,CTNNB1,50,100.0
+Curvature,1,CTNNB1,NRAS,0,0.0
+Curvature,1,NRAS,Normal,0,0.0
+Curvature,1,NRAS,CTNNB1,1,2.0
+Curvature,1,NRAS,NRAS,49,98.0
+Curvature,2,Normal,Normal,50,100.0
+Curvature,2,Normal,CTNNB1,0,0.0
+Curvature,2,Normal,NRAS,0,0.0
+Curvature,2,CTNNB1,Normal,16,32.0
+Curvature,2,CTNNB1,CTNNB1,18,36.0
+Curvature,2,CTNNB1,NRAS,16,32.0
+Curvature,2,NRAS,Normal,0,0.0
+Curvature,2,NRAS,CTNNB1,0,0.0
+Curvature,2,NRAS,NRAS,50,100.0
+Curvature,3,Normal,Normal,0,0.0
+Curvature,3,Normal,CTNNB1,50,100.0
+Curvature,3,Normal,NRAS,0,0.0
+Curvature,3,CTNNB1,Normal,0,0.0
+Curvature,3,CTNNB1,CTNNB1,50,100.0
+Curvature,3,CTNNB1,NRAS,0,0.0
+Curvature,3,NRAS,Normal,0,0.0
+Curvature,3,NRAS,CTNNB1,4,8.0
+Curvature,3,NRAS,NRAS,46,92.0
+Curvature,All folds,Normal,Normal,77,51.333333333333336
+Curvature,All folds,Normal,CTNNB1,50,33.333333333333336
+Curvature,All folds,Normal,NRAS,23,15.333333333333334
+Curvature,All folds,CTNNB1,Normal,16,10.666666666666666
+Curvature,All folds,CTNNB1,CTNNB1,118,78.66666666666667
+Curvature,All folds,CTNNB1,NRAS,16,10.666666666666666
+Curvature,All folds,NRAS,Normal,0,0.0
+Curvature,All folds,NRAS,CTNNB1,5,3.3333333333333335
+Curvature,All folds,NRAS,NRAS,145,96.66666666666667
+Mitochondria,1,Normal,Normal,15,30.0
+Mitochondria,1,Normal,CTNNB1,9,18.0
+Mitochondria,1,Normal,NRAS,26,52.0
+Mitochondria,1,CTNNB1,Normal,0,0.0
+Mitochondria,1,CTNNB1,CTNNB1,50,100.0
+Mitochondria,1,CTNNB1,NRAS,0,0.0
+Mitochondria,1,NRAS,Normal,19,38.0
+Mitochondria,1,NRAS,CTNNB1,1,2.0
+Mitochondria,1,NRAS,NRAS,30,60.0
+Mitochondria,2,Normal,Normal,0,0.0
+Mitochondria,2,Normal,CTNNB1,0,0.0
+Mitochondria,2,Normal,NRAS,50,100.0
+Mitochondria,2,CTNNB1,Normal,0,0.0
+Mitochondria,2,CTNNB1,CTNNB1,50,100.0
+Mitochondria,2,CTNNB1,NRAS,0,0.0
+Mitochondria,2,NRAS,Normal,44,88.0
+Mitochondria,2,NRAS,CTNNB1,1,2.0
+Mitochondria,2,NRAS,NRAS,5,10.0
+Mitochondria,3,Normal,Normal,37,74.0
+Mitochondria,3,Normal,CTNNB1,0,0.0
+Mitochondria,3,Normal,NRAS,13,26.0
+Mitochondria,3,CTNNB1,Normal,19,38.0
+Mitochondria,3,CTNNB1,CTNNB1,26,52.0
+Mitochondria,3,CTNNB1,NRAS,5,10.0
+Mitochondria,3,NRAS,Normal,28,56.0
+Mitochondria,3,NRAS,CTNNB1,0,0.0
+Mitochondria,3,NRAS,NRAS,22,44.0
+Mitochondria,All folds,Normal,Normal,52,34.666666666666664
+Mitochondria,All folds,Normal,CTNNB1,9,6.0
+Mitochondria,All folds,Normal,NRAS,89,59.333333333333336
+Mitochondria,All folds,CTNNB1,Normal,19,12.666666666666666
+Mitochondria,All folds,CTNNB1,CTNNB1,126,84.0
+Mitochondria,All folds,CTNNB1,NRAS,5,3.3333333333333335
+Mitochondria,All folds,NRAS,Normal,91,60.666666666666664
+Mitochondria,All folds,NRAS,CTNNB1,2,1.3333333333333333
+Mitochondria,All folds,NRAS,NRAS,57,38.0
+Cell+Curvature,1,Normal,Normal,50,100.0
+Cell+Curvature,1,Normal,CTNNB1,0,0.0
+Cell+Curvature,1,Normal,NRAS,0,0.0
+Cell+Curvature,1,CTNNB1,Normal,6,12.0
+Cell+Curvature,1,CTNNB1,CTNNB1,44,88.0
+Cell+Curvature,1,CTNNB1,NRAS,0,0.0
+Cell+Curvature,1,NRAS,Normal,0,0.0
+Cell+Curvature,1,NRAS,CTNNB1,2,4.0
+Cell+Curvature,1,NRAS,NRAS,48,96.0
+Cell+Curvature,2,Normal,Normal,50,100.0
+Cell+Curvature,2,Normal,CTNNB1,0,0.0
+Cell+Curvature,2,Normal,NRAS,0,0.0
+Cell+Curvature,2,CTNNB1,Normal,1,2.0
+Cell+Curvature,2,CTNNB1,CTNNB1,42,84.0
+Cell+Curvature,2,CTNNB1,NRAS,7,14.0
+Cell+Curvature,2,NRAS,Normal,0,0.0
+Cell+Curvature,2,NRAS,CTNNB1,0,0.0
+Cell+Curvature,2,NRAS,NRAS,50,100.0
+Cell+Curvature,3,Normal,Normal,48,96.0
+Cell+Curvature,3,Normal,CTNNB1,2,4.0
+Cell+Curvature,3,Normal,NRAS,0,0.0
+Cell+Curvature,3,CTNNB1,Normal,0,0.0
+Cell+Curvature,3,CTNNB1,CTNNB1,50,100.0
+Cell+Curvature,3,CTNNB1,NRAS,0,0.0
+Cell+Curvature,3,NRAS,Normal,0,0.0
+Cell+Curvature,3,NRAS,CTNNB1,1,2.0
+Cell+Curvature,3,NRAS,NRAS,49,98.0
+Cell+Curvature,All folds,Normal,Normal,148,98.66666666666667
+Cell+Curvature,All folds,Normal,CTNNB1,2,1.3333333333333333
+Cell+Curvature,All folds,Normal,NRAS,0,0.0
+Cell+Curvature,All folds,CTNNB1,Normal,7,4.666666666666667
+Cell+Curvature,All folds,CTNNB1,CTNNB1,136,90.66666666666667
+Cell+Curvature,All folds,CTNNB1,NRAS,7,4.666666666666667
+Cell+Curvature,All folds,NRAS,Normal,0,0.0
+Cell+Curvature,All folds,NRAS,CTNNB1,3,2.0
+Cell+Curvature,All folds,NRAS,NRAS,147,98.0
+Combined,1,Normal,Normal,48,96.0
+Combined,1,Normal,CTNNB1,2,4.0
+Combined,1,Normal,NRAS,0,0.0
+Combined,1,CTNNB1,Normal,1,2.0
+Combined,1,CTNNB1,CTNNB1,49,98.0
+Combined,1,CTNNB1,NRAS,0,0.0
+Combined,1,NRAS,Normal,0,0.0
+Combined,1,NRAS,CTNNB1,0,0.0
+Combined,1,NRAS,NRAS,50,100.0
+Combined,2,Normal,Normal,50,100.0
+Combined,2,Normal,CTNNB1,0,0.0
+Combined,2,Normal,NRAS,0,0.0
+Combined,2,CTNNB1,Normal,0,0.0
+Combined,2,CTNNB1,CTNNB1,50,100.0
+Combined,2,CTNNB1,NRAS,0,0.0
+Combined,2,NRAS,Normal,0,0.0
+Combined,2,NRAS,CTNNB1,1,2.0
+Combined,2,NRAS,NRAS,49,98.0
+Combined,3,Normal,Normal,50,100.0
+Combined,3,Normal,CTNNB1,0,0.0
+Combined,3,Normal,NRAS,0,0.0
+Combined,3,CTNNB1,Normal,0,0.0
+Combined,3,CTNNB1,CTNNB1,49,98.0
+Combined,3,CTNNB1,NRAS,1,2.0
+Combined,3,NRAS,Normal,0,0.0
+Combined,3,NRAS,CTNNB1,0,0.0
+Combined,3,NRAS,NRAS,50,100.0
+Combined,All folds,Normal,Normal,148,98.66666666666667
+Combined,All folds,Normal,CTNNB1,2,1.3333333333333333
+Combined,All folds,Normal,NRAS,0,0.0
+Combined,All folds,CTNNB1,Normal,1,0.6666666666666666
+Combined,All folds,CTNNB1,CTNNB1,148,98.66666666666667
+Combined,All folds,CTNNB1,NRAS,1,0.6666666666666666
+Combined,All folds,NRAS,Normal,0,0.0
+Combined,All folds,NRAS,CTNNB1,1,0.6666666666666666
+Combined,All folds,NRAS,NRAS,149,99.33333333333333
