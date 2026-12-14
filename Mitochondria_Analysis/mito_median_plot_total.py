@@ -16,16 +16,16 @@ from scipy.stats import mannwhitneyu
 # ============================================================
 
 # ---- choose feature ----
-FEATURE =  "Volume_um3"#"AvgDiameterFromVolume_um"   # e.g. "Volume_um3", "SkeletonLength_um", etc.
+FEATURE = "Volume_um3"# "AvgDiameterFromVolume_um"   # e.g. "Volume_um3", "SkeletonLength_um", etc.
 Y_LABEL =  "Volume_um3"#"AvgDiameter (µm)"
 TITLE = "Median-based comparison"
 
 # ---- choose which two groups to compare ----
-LEFT_GROUP = "Normal"
-RIGHT_GROUP = "CTNNB1"
+LEFT_GROUP = "PPC"#"Normal"
+RIGHT_GROUP = "PCC"#"CTNNB1"
 
 # ---- output ----
-OUTPUT_DIR = "C:/Users/shenq/OneDrive - University of Texas Southwestern/Manuscripts/Nanoscale image/paper figure/mitochondira quantification/Mito_segmentation/mutation"
+OUTPUT_DIR = "C:/Users/shenq/OneDrive - University of Texas Southwestern/Segmentation/Mito_segmentation/revision_3"
 OUTPUT_NAME = f"{FEATURE}_{LEFT_GROUP}_vs_{RIGHT_GROUP}_violin.svg"
 OUTPUT_SVG = os.path.join(OUTPUT_DIR, OUTPUT_NAME)
 
@@ -83,12 +83,12 @@ GROUPS = {
         "dark": "#c44e9b"
     },
      "NRAS": {
-        "path": "C:/Users/shenq/OneDrive - University of Texas Southwestern/Manuscripts/Nanoscale image/paper figure/mitochondira quantification/Mito_segmentation/mutation/Nras_corrected_original_scale.xlsx",
+        "path": "C:/Users/shenq/OneDrive - University of Texas Southwestern/Manuscripts/Nanoscale image/paper figure/mitochondira quantification/Mito_segmentation/mutation/Nras_corrected_original_scale_volume_divided_by_16.xlsx",
         "color": "#ff7f0e",   # orange (matplotlib default)
         "dark": "#cc6600"
     },
     "N_Normal": {
-        "path": "C:/Users/shenq/OneDrive - University of Texas Southwestern/Manuscripts/Nanoscale image/paper figure/mitochondira quantification/Mito_segmentation/mutation/Nras_normal_corrected_original_scale.xlsx",
+        "path": "C:/Users/shenq/OneDrive - University of Texas Southwestern/Manuscripts/Nanoscale image/paper figure/mitochondira quantification/Mito_segmentation/mutation/Nras_normal_corrected_original_scale_volume_divided_by_16.xlsx",
         "color": "#2ca02c",   # green (matplotlib default)
         "dark": "#1e7a1e"
     },

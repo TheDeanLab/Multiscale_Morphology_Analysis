@@ -98,17 +98,17 @@ COMPARISON_MODE = "NORMAL_CTNNB1"
 CELL_ID_COL = "ImageName"
 LENGTH_COL = "TotalSkeletonLength_um"
 
-OUT_DIR = r"C:/Users/shenq/OneDrive - University of Texas Southwestern/Manuscripts/Nanoscale image/paper figure/mitochondira quantification/skeleton"
+OUT_DIR = r"C:/Users/shenq/OneDrive - University of Texas Southwestern/Segmentation/Mito_segmentation/revision_3"
 os.makedirs(OUT_DIR, exist_ok=True)
 
 # =========================================================
 # FILE PATHS
 # =========================================================
-PPC_FILE = r"C:/Users/shenq/OneDrive - University of Texas Southwestern/Segmentation/Mito_segmentation/PP_PC/PPC_ExM.xlsx"
-PCC_FILE = r"C:/Users/shenq/OneDrive - University of Texas Southwestern/Segmentation/Mito_segmentation/PP_PC/PCC_ExM.xlsx"
+PPC_FILE = r"C:/Users/shenq/OneDrive - University of Texas Southwestern/Segmentation/Mito_segmentation/PP_PC/New/PPC_corrected_ExM.xlsx"#"C:/Users/shenq/OneDrive - University of Texas Southwestern/Segmentation/Mito_segmentation/PP_PC/PPC_ExM.xlsx"
+PCC_FILE = r"C:/Users/shenq/OneDrive - University of Texas Southwestern/Segmentation/Mito_segmentation/PP_PC/New/PCC_corrected_ExM.xlsx"#"C:/Users/shenq/OneDrive - University of Texas Southwestern/Segmentation/Mito_segmentation/PP_PC/PCC_ExM.xlsx"
 
-NORMAL_FILE = r"C:/Users/shenq/OneDrive - University of Texas Southwestern/Manuscripts/Nanoscale image/paper figure/mitochondira quantification/Mito_segmentation/mutation/normal_Exm.xlsx"
-CTNNB1_FILE = r"C:/Users/shenq/OneDrive - University of Texas Southwestern/Manuscripts/Nanoscale image/paper figure/mitochondira quantification/Mito_segmentation/mutation/beta_Exm.xlsx"
+NORMAL_FILE = r"C:/Users/shenq/OneDrive - University of Texas Southwestern/Manuscripts/Nanoscale image/paper figure/mitochondira quantification/mutation/New/normal_corrected_Exm.xlsx"
+CTNNB1_FILE = r"C:/Users/shenq/OneDrive - University of Texas Southwestern/Manuscripts/Nanoscale image/paper figure/mitochondira quantification/mutation/New/beta_corrected_Exm.xlsx"
 
 # =========================================================
 # COLORS

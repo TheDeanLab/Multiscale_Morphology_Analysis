@@ -40,10 +40,10 @@ MIN_MITO_PER_CELL = 5
 N_BINS = 46
 
 # ---- output ----
-OUTPUT_DIR = "C:/Users/shenq/OneDrive - University of Texas Southwestern/Segmentation/Mito_segmentation/revision"
+OUTPUT_DIR = "C:/Users/shenq/OneDrive - University of Texas Southwestern/Segmentation/Mito_segmentation/revision_3"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-FEATURE_COL = "AvgDiameterFromVolume_um"#"Volume_um3"#"TotalSkeletonLength_um" #"Volume_um3"
+FEATURE_COL = "TotalSkeletonLength_um"#AvgDiameterFromVolume_um"#"Volume_um3"#"TotalSkeletonLength_um" #"Volume_um3"
 CELL_ID_COL = "ImageName"
 
 # =========================================================
@@ -63,7 +63,7 @@ mpl.rcParams.update({
 # =========================================================
 DATASETS = {
     "Normal": {
-        "path": "C:/Users/shenq/OneDrive - University of Texas Southwestern/Segmentation/Mito_segmentation/mutation/New/normal_corrected_Exm.xlsx",
+        "path": "C:/Users/shenq/OneDrive - University of Texas Southwestern/Segmentation/Mito_segmentation/mutation/New/normal_corrected_Exm.xlsx",#"C:/Users/shenq/OneDrive - University of Texas Southwestern/Manuscripts/Nanoscale image/paper figure/3D cells/Figure4/normal_corrected_preExpansion.xlsx",#"C:/Users/shenq/OneDrive - University of Texas Southwestern/Manuscripts/Nanoscale image/paper figure/mitochondira quantification/Mito_segmentation/mutation/New/normal_corrected_Exm.xlsx",#"C:/Users/shenq/OneDrive - University of Texas Southwestern/Segmentation/Mito_segmentation/mutation/New/normal_corrected_Exm.xlsx",
         "color": "#7f7f7f",
         "dark": "#4d4d4d"
     },
@@ -83,19 +83,25 @@ DATASETS = {
         "dark": "#6A2FB8"
     },
      "NRAS": {
-        "path": "C:/Users/shenq/OneDrive - University of Texas Southwestern/Segmentation/Mito_segmentation/mitochondria_NRAS_cleaned.xlsx",
+        "path": "C:/Users/shenq/OneDrive - University of Texas Southwestern/Manuscripts/Nanoscale image/paper figure/3D cells/Figure4/Nras_corrected_preExpansion.xlsx",#"C:/Users/shenq/OneDrive - University of Texas Southwestern/Segmentation/Mito_segmentation/mitochondria_NRAS_cleaned.xlsx",
         "color": "#ff7f0e",   # orange (matplotlib default)
         "dark": "#cc6600"
     },
+     "N_Normal": {
+        "path": "C:/Users/shenq/OneDrive - University of Texas Southwestern/Segmentation/Mito_segmentation/mutation/Nras_normal_corrected_original_scale_volume_divided_by_16.xlsx",
+        "color": "#2ca02c",   # green (matplotlib default)
+        "dark": "#1e7a1e"
+          },
 }
+
 
 # =========================================================
 # SELECT GROUPS
 # =========================================================
-GROUPS_TO_PLOT = ["PPC", "PCC"] #["Normal" , "CTNNB1"] #["PPC", "PCC"]
+GROUPS_TO_PLOT = ["N_Normal" , "Normal"] #["PPC", "PCC"]
 
 PLOT_TITLE = "Per-cell normalized distribution"
-X_LABEL =  "AvgDiameterFromVolume(µm)"#TotalSkeletonLength (µm)" # "Volume (µm³)"
+X_LABEL =  "TotalSkeletonLength (µm)"#AvgDiameterFromVolume(µm)"#TotalSkeletonLength (µm)" # "Volume (µm³)"
 Y_LABEL = "Relative frequency per cell (%)"
 
 # =========================================================
@@ -250,4 +256,4 @@ def plot_groups(group_names, save_prefix=None):
 # =========================================================
 # RUN
 # =========================================================
-plot_groups(GROUPS_TO_PLOT, save_prefix="volume_per_cell_" + "_vs_".join(GROUPS_TO_PLOT))
+plot_groups(GROUPS_TO_PLOT, save_prefix="TotalSkeletonLength_um" + "_vs_".join(GROUPS_TO_PLOT))

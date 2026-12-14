@@ -863,7 +863,7 @@ def validation_block_map(fixed, moving, p, folder):
                 out[iz,iy,ix] = r
                 records.append(dict(z_block=iz,y_block=iy,x_block=ix,n_active=int(active.sum()),
                                     valid_fraction=float(vv.mean()),local_NCC=float(r)))
-    pd.DataFrame(records).to_csv(folder/'local_NCC_blocks.csv',index=False)
+    pass  # intermediate table export disabled
     fig, axs = plt.subplots(1,nz,figsize=(4*nz,4),squeeze=False)
     for iz,ax in enumerate(axs[0]):
         im=ax.imshow(out[iz],vmin=-1,vmax=1,cmap='coolwarm',origin='lower')
@@ -1096,7 +1096,7 @@ def validate_landmark_bounds(sample, fixed, moving, folder):
                         'Post_X':rec['post_x'], 'Post_Y':rec['post_y'], 'Post_Z':rec['post_z'],
                         'valid':not issues, 'issue':'; '.join(issues)})
     report = pd.DataFrame(records)
-    report.to_csv(folder / 'landmark_coordinate_validation.csv', index=False)
+    pass  # intermediate table export disabled
     invalid = report.loc[~report.valid]
     if len(invalid):
         print(f'WARNING {sample}: {len(invalid)} invalid landmark rows; see landmark_coordinate_validation.csv')
@@ -1159,7 +1159,7 @@ def landmark_distance_preservation(sample, fixed, moving, p, folder):
         'pair_expansion_ratio':ratio,
         'signed_distance_change_pct':signed,
         'absolute_distance_change_pct':abs_err})
-    pairs.to_csv(folder/'landmark_pair_distances.csv',index=False)
+    pass  # intermediate table export disabled
     tfm = transform(fixed,moving,p)
     inverse = tfm.GetInverse()
     aligned_xyz = np.array([inverse.TransformPoint(tuple(x)) for x in post_xyz])
@@ -1169,7 +1169,7 @@ def landmark_distance_preservation(sample, fixed, moving, p, folder):
     for i,axis in enumerate('xyz'):
         per_point[f'TRE_{axis}_um'] = residual[:,i]
     per_point['TRE_3D_um'] = tre
-    per_point.to_csv(folder/'landmark_correspondence_TRE.csv',index=False)
+    pass  # intermediate table export disabled
     (folder/'landmark_channel_usage.json').write_text(json.dumps(_channel_landmark_summary(df),indent=2))
     fig, axes = plt.subplots(1,3,figsize=(15,4.2))
     axes[0].scatter(pre_d,post_corrected,s=14,alpha=.55,color='#9b22a4')
@@ -1256,7 +1256,7 @@ def reviewer_multiscale_landmarks(sample, fixed, moving, p, folder):
         'distance_error_pct':pct,'distance_error_abs_pct':np.abs(pct),
         'direction':direction,'length_bin':np.asarray(labels)[bin_idx],
         'reference_EF':scale,'reference_source':source})
-    pairs.to_csv(folder/'reviewer_landmark_pairs_multiscale.csv',index=False)
+    pass  # intermediate table export disabled
     stats=[]
     for k,label in enumerate(labels):
         for direct in ('All','X','Y','Z','XYZ/mixed'):
@@ -1271,7 +1271,7 @@ def reviewer_multiscale_landmarks(sample, fixed, moving, p, folder):
               'p95_abs_error_pct':float(np.percentile(np.abs(rel),95)),
               'reference_source':source})
     st=pd.DataFrame(stats)
-    st.to_csv(folder/'reviewer_multiscale_RMS_by_direction.csv',index=False)
+    pass  # intermediate table export disabled
     # With only 3 landmarks (3 pairs), report RMS per sample, NOT a multiscale curve.
     if len(df) >= 6 and st.loc[st.direction == 'All', 'length_bin'].nunique() >= 3:
         fig, axs = plt.subplots(1, 2, figsize=(11, 4))
@@ -1306,18 +1306,18 @@ def reviewer_cohort_summary(rows, multiscale_tables, out):
     if df.empty:return
     # One registration per sample. Retain gel grouping; don't count cells from same gel as gels.
     df=df.sort_values('status',key=lambda x:x.ne('PASS')).drop_duplicates('sample')
-    df.to_csv(out/'reviewer_per_sample_measurements.csv',index=False)
+    pass  # intermediate table export disabled
     if multiscale_tables:
         st=pd.concat(multiscale_tables,ignore_index=True)
-        st.to_csv(out/'reviewer_all_samples_RMS_by_scale.csv',index=False)
+        pass  # intermediate table export disabled
         # Summarize one measurement per image-pair sample per length bin.
         sample_summary=st[st.direction=='All'].groupby(['sample','length_bin','bin_low_um','bin_high_um'],as_index=False)[['rms_distance_error_um','rms_relative_error_pct']].median()
-        sample_summary.to_csv(out/'reviewer_per_sample_multiscale_RMS.csv',index=False)
+        pass  # intermediate table export disabled
         gel_summary=sample_summary.groupby(['length_bin','bin_low_um','bin_high_um'],as_index=False).agg(
             n_samples=('sample','nunique'),mean_RMS_um=('rms_distance_error_um','mean'),
             sd_RMS_um=('rms_distance_error_um','std'),mean_RMS_pct=('rms_relative_error_pct','mean'),
             sd_RMS_pct=('rms_relative_error_pct','std'))
-        gel_summary.to_csv(out/'reviewer_cohort_RMS_mean_SD_by_scale.csv',index=False)
+        pass  # intermediate table export disabled
     else:
         st=pd.DataFrame();gel_summary=pd.DataFrame()
     # Descriptive statistics at the image-pair sample level; no gel-level inference.
@@ -1327,20 +1327,8 @@ def reviewer_cohort_summary(rows, multiscale_tables, out):
         v=pd.to_numeric(df[key],errors='coerce').dropna()
         measures.append({'metric':key,'n_samples':len(v),'mean':v.mean() if len(v) else np.nan,
             'SD':v.std(ddof=1) if len(v)>1 else np.nan,'median':v.median() if len(v) else np.nan})
-    pd.DataFrame(measures).to_csv(out/'reviewer_sample_level_descriptive_statistics.csv',index=False)
-    with pd.ExcelWriter(out/'reviewer_expansion_validation.xlsx') as writer:
-        df.to_excel(writer,'Per_sample',index=False)
-        pd.DataFrame(measures).to_excel(writer,'Sample_statistics',index=False)
-        if not gel_summary.empty:gel_summary.to_excel(writer,'RMS_by_length_scale',index=False)
-        pd.DataFrame({'caution':[
-            'Landmarks must be independently identified in ORIGINAL pre/post volumes.',
-            'Distance RMS is based on pair-distance changes, not landmark TRE or non-rigid fitting residual.',
-            'Multiple pairs sharing a landmark are correlated; do not treat pairs as independent replicates.',
-            'No gel metadata is used; sample-to-sample variation cannot be claimed as between-gel variability.',
-            'Reference EF is affine-derived; landmark distortion is not fully independent evidence.',
-            'Non-rigid registration may overfit; rejected B-spline deformation must not be interpreted as physical gel strain.',
-            'Volume bias uses isotropic EF cubed; for independently validated anisotropic EF use product EFx*EFy*EFz.',
-            'This script cannot replace independent unexpanded morphology phenotyping.']}).to_excel(writer,'Interpretation',index=False)
+    pass  # intermediate table export disabled
+    pass  # intermediate table export disabled
 
 
 def make_cohort_summary(rows, out):
@@ -1357,7 +1345,7 @@ def make_cohort_summary(rows, out):
           'landmark_TRE_3D_p95_um','reviewer_RMS_relative_pct','reviewer_n_pairs','nonrigid_status']
     core=[c for c in core if c in df.columns]
     concise=df[core].copy()
-    concise.to_csv(out/'structural_preservation_per_sample.csv',index=False)
+    pass  # intermediate table export disabled
     # One registration per sample for statistical summaries: avoid double counting
     # multiple registration channels. The first successful channel is preferred.
     dedup=concise.sort_values('status',key=lambda v:v.ne('PASS')).drop_duplicates('sample') if 'sample' in concise else concise
@@ -1375,17 +1363,8 @@ def make_cohort_summary(rows, out):
                       'min':values.min() if len(values) else np.nan,
                       'max':values.max() if len(values) else np.nan})
     summary=pd.DataFrame(stats)
-    summary.to_csv(out/'structural_preservation_cohort_summary.csv',index=False)
-    with pd.ExcelWriter(out/'structural_preservation_summary.xlsx') as writer:
-        concise.to_excel(writer,sheet_name='Per_sample',index=False)
-        summary.to_excel(writer,sheet_name='Cohort_summary',index=False)
-        pd.DataFrame({'interpretation':[
-          'A sample is the statistical unit; landmark pairs within a sample are not independent.',
-          'Landmark coordinates must be independently matched in original pre/post images.',
-          'Use independent LANDMARK_REFERENCE_EF for strongest distance preservation evidence.',
-          'Affine-derived reference EF is not independent proof of isotropy.',
-          'Non-rigid registration QC is diagnostic; rejected deformations do not measure gel distortion.',
-          'NCC is a registration quality indicator, not direct evidence of tissue preservation.']}).to_excel(writer,sheet_name='Notes',index=False)
+    pass  # intermediate table export disabled
+    pass  # intermediate table export disabled
     if len(dedup)==0: return
     fig,axes=plt.subplots(2,2,figsize=(12,9))
     samples=dedup['sample'].astype(str).to_numpy() if 'sample' in dedup else np.arange(len(dedup)).astype(str)
@@ -1529,6 +1508,30 @@ def nonrigid_residual(fixed, moving, affine_tfm, pre, post, folder):
         (folder/'nonrigid_error.txt').write_text(traceback.format_exc())
         return info
 
+def calculate_per_landmark_rms(sample, p):
+    """Match plot_landmark_EF.py: all six pairs, mean affine EF, four landmarks."""
+    import itertools
+    df = load_sample_landmarks(sample)
+    if df is None or len(df) != 4:
+        raise ValueError(f'{sample}: expected four matched landmarks')
+    df = df.sort_values('landmark_id').reset_index(drop=True)
+    pre = df[['pre_x','pre_y','pre_z']].to_numpy(float) * np.asarray(PRE_SPACING_XYZ_UM)
+    post = df[['post_x','post_y','post_z']].to_numpy(float) * np.asarray(POST_SPACING_XYZ_UM)
+    ef = float(np.mean(p[:3]))
+    if not np.isfinite(ef) or ef <= 0:
+        raise ValueError(f'{sample}: invalid mean EF')
+    errors = [[] for _ in range(4)]
+    for i,j in itertools.combinations(range(4),2):
+        a = np.linalg.norm(pre[i]-pre[j]); b = np.linalg.norm(post[i]-post[j])
+        if a <= 0 or not np.isfinite(a+b):
+            raise ValueError(f'{sample}: invalid landmark pair distance')
+        e = 100*(b/(ef*a)-1)
+        errors[i].append(e); errors[j].append(e)
+    return [dict(sample=sample, landmark=df.loc[i,'landmark_id'],
+                 n_pairs_for_landmark=len(v), landmark_RMS_pct=float(np.sqrt(np.mean(np.square(v)))))
+            for i,v in enumerate(errors)]
+
+
 def main():
     global PRE_FOLDER, POST_FOLDER, OUTPUT_FOLDER, LANDMARK_EXCEL
     parser = argparse.ArgumentParser(description=__doc__)
@@ -1551,6 +1554,9 @@ def main():
     print("Matched pairs:", len(pairs))
     print("Full Z-range matching; XYZ rotation enabled:", ENABLE_ROTATION_REFINEMENT)
     rows = []
+    rms_rows = []
+    if len(REGISTER_USING) != 1:
+        parser.error("Select exactly one registration channel for landmark RMS output.")
     multiscale_tables = []
     for sample, pre_path, post_path in pairs:
         print("\n", "="*40, sample)
@@ -1581,8 +1587,7 @@ def main():
                         p, rotation_info = refine_rotation_and_shift(fixed_fit, moving_fit, p)
                     stage_history = rotation_info.pop('rotation_stage_history', [])
                     if stage_history:
-                        pd.DataFrame(stage_history).to_csv(
-                            folder/'rotation_stage_history.csv', index=False)
+                        pass  # intermediate table export disabled
                     tfm = transform(fixed_fit, moving_fit, p)
                     _, mask = warped_and_mask(fixed, moving, tfm)
                     aligned = np.stack([
@@ -1640,7 +1645,7 @@ def main():
                                      metadata={"axes":"ZCYX", "spacing":PRE_SPACING_XYZ_UM[2], "unit":"um"},
                                      resolution=(1/PRE_SPACING_XYZ_UM[0], 1/PRE_SPACING_XYZ_UM[1]))
                     sitk.WriteTransform(tfm, str(folder/"fixed_to_post.tfm"))
-                    pd.DataFrame(profile).to_csv(folder/"EFz_sensitivity_profile.csv", index=False)
+                    pass  # intermediate table export disabled
                     # Convert affine physical-coordinate scales to directional EF.
                     efx, efy, efz = map(float, p[:3])
                     meanef = np.mean([efx, efy, efz])
@@ -1658,6 +1663,14 @@ def main():
                             row[f"ch{ch+1}_{key}"] = value
                     with open(folder/"metrics.json", "w") as f:
                         json.dump(row, f, indent=2)
+                    if row.get('landmark_input_status') != 'INVALID_COORDINATES':
+                        try:
+                            rms_rows.extend(calculate_per_landmark_rms(sample, p))
+                        except Exception:
+                            (folder/'landmark_RMS_error.txt').write_text(traceback.format_exc())
+                            print('WARNING: landmark RMS unavailable for', sample)
+                    else:
+                        print('WARNING: invalid landmark coordinates for', sample)
                     print("Overlap:", f"{mask.mean():.1%}")
                     if any(abs(v-EF_RANGE[0])<0.03 or abs(v-EF_RANGE[1])<0.03 for v in p[:3]):
                         print('WARNING: expansion factor near boundary; inspect registration.')
@@ -1669,7 +1682,14 @@ def main():
         except Exception as exc:
             print("Image loading FAILED:", exc)
             rows.append({"sample":sample, "status":"FAILED", "error":str(exc)})
-        pd.DataFrame(rows).to_excel(out/"all_isotropy_metrics.xlsx", index=False)
+        pass  # intermediate table export disabled
+    per_lm = pd.DataFrame(rms_rows, columns=['sample','landmark','n_pairs_for_landmark','landmark_RMS_pct'])
+    per_lm = per_lm.sort_values(['sample','landmark'])
+    per_lm.to_csv(out/'per_landmark_RMS.csv', index=False)
+    summary = per_lm.groupby('sample')['landmark_RMS_pct'].agg(['count','mean','std','median','min','max'])
+    summary.to_csv(out/'RMS_landmark_summary.csv')
+    if len(per_lm) != 4*len(pairs):
+        print('WARNING: incomplete landmark RMS results; inspect sample error logs.')
     make_cohort_summary(rows, out)
     reviewer_cohort_summary(rows, multiscale_tables, out)
     print("Finished. Output:", out)
